@@ -1,4 +1,3 @@
-# operacoes.py
 from conexao import conectar_banco
 from mysql.connector import Error
 
