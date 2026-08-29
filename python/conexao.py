@@ -6,7 +6,7 @@ def conectar_banco():
     try:
         conexao = mysql.connector.connect(
             host='localhost', database='locadora_bd1',
-            user='root', password='@IFCe1234'
+            user='root', password=''
         )
         if conexao.is_connected():
             return conexao
