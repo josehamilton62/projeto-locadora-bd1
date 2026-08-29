@@ -8,22 +8,22 @@ Este repositório contém a entrega do Projeto Final da disciplina de Banco de D
 O sistema foi projetado para gerenciar as operações fundamentais de uma locadora de veículos, permitindo o cadastro de frotas, registro de clientes e controle de locações com a adição de itens opcionais (como GPS, seguros e cadeiras de bebê). A aplicação foi construída visando segurança (proteção contra SQL Injection) e modularidade.
 
 ## 2. Decisões de Modelagem
-O banco de dados foi modelado respeitando as regras de normalização, garantindo que o esquema esteja na Segunda Forma Normal (2FN) para evitar redundâncias e anomalias de atualização[cite: 9]. Abaixo estão as principais decisões estruturais:
+O banco de dados foi modelado respeitando as regras de normalização, garantindo que o esquema esteja na Segunda Forma Normal (2FN) para evitar redundâncias e anomalias de atualização. Abaixo estão as principais decisões estruturais:
 
-*   **Entidades Principais:** O modelo conta com 6 entidades, superando o requisito mínimo de 4 entidades[cite: 9]. São elas: `Cliente`, `Veiculo`, `Categoria`, `Locacao`, `Opcional` e `Item_Locacao_Opcional`.
-*   **Relacionamentos 1:N:** Implementamos fortes relacionamentos de um para muitos[cite: 9]. Destaca-se o vínculo entre `Veiculo` e `Locacao`, pois um mesmo veículo físico é alugado múltiplas vezes ao longo do tempo[cite: 9]. Também aplicamos 1:N entre `Categoria` e `Veiculo`, e `Cliente` e `Locacao`.
+*   **Entidades Principais:** O modelo conta com 6 entidades, superando o requisito mínimo de 4 entidades. São elas: `Cliente`, `Veiculo`, `Categoria`, `Locacao`, `Opcional` e `Item_Locacao_Opcional`.
+*   **Relacionamentos 1:N:** Implementamos fortes relacionamentos de um para muitos. Destaca-se o vínculo entre `Veiculo` e `Locacao`, pois um mesmo veículo físico é alugado múltiplas vezes ao longo do tempo. Também aplicamos 1:N entre `Categoria` e `Veiculo`, e `Cliente` e `Locacao`.
 *   **Resolução do Relacionamento N:N:** Para atender à complexidade exigida, modelamos a possibilidade de uma locação possuir vários itens extras, e um mesmo tipo de item extra estar presente em várias locações. Esse cenário N:N foi resolvido através da entidade associativa `Item_Locacao_Opcional`. 
-*   **Chave Primária Própria:** A entidade associativa `Item_Locacao_Opcional` possui sua própria chave primária (`id_item_locacao`), cumprindo rigorosamente a exigência de não utilizar uma chave composta para eventos que podem se repetir ao longo do tempo[cite: 9].
+*   **Chave Primária Própria:** A entidade associativa `Item_Locacao_Opcional` possui sua própria chave primária (`id_item_locacao`), cumprindo rigorosamente a exigência de não utilizar uma chave composta para eventos que podem se repetir ao longo do tempo.
 
 ## 3. Diagrama Entidade-Relacionamento (DER)
-A modelagem foi desenhada utilizando a notação *Crow's Foot* (Pé de Galinha)[cite: 9]. 
+A modelagem foi desenhada utilizando a notação *Crow's Foot* (Pé de Galinha). 
 
 ![DER do projeto](der/der_locadora.png)
 
 ## 4. Estrutura do Repositório
-A organização das pastas obedece à padronização definida para a entrega[cite: 9]:
+A organização das pastas obedece à padronização definida para a entrega:
 
-*   `/sql`: Contém o script `script_criacao_locadora.sql` com a DDL (criação do banco, tabelas e restrições) e a DML (massa de testes com 10 a 15 linhas)[cite: 9].
+*   `/sql`: Contém o script `script_criacao_locadora.sql` com a DDL (criação do banco, tabelas e restrições) e a DML (massa de testes com 10 a 15 linhas).
 *   `/python`: Contém a aplicação interativa em Python. O código foi modularizado em diferentes arquivos (`main.py`, `conexao.py`, `consultas.py` e `operacoes.py`) para aplicar as boas práticas de programação.
 *   `/der`: Diretório destinado ao armazenamento da imagem exportada do diagrama lógico.
 
